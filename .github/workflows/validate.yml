@@ -1,0 +1,83 @@
+name: Validate DLPR-Wiki Backend
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-backend:
+    name: Validate Pure-Markdown & Metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout DLPR-Wiki
+        uses: actions/checkout@v4
+
+      - name: Run Python stdlib validator
+        run: python3 scripts/validate.py
+
+  frontend-dry-run:
+    name: Frontend Docusaurus Dry-Run Build (when available)
+    needs: validate-backend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if Frontend repository is ready
+        id: check
+        run: |
+          if git ls-remote --exit-code https://github.com/DLPR-Fundamental/DLPR-Fundamental.github.io.git HEAD >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Frontend repository DLPR-Fundamental.github.io is not initialized yet; skipping dry-run."
+          fi
+
+      - name: Checkout DLPR-Wiki
+        if: steps.check.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: DLPR-Wiki
+
+      - name: Checkout Frontend (DLPR-Fundamental.github.io)
+        if: steps.check.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: DLPR-Fundamental/DLPR-Fundamental.github.io
+          path: frontend
+
+      - name: Verify Frontend package.json exists
+        if: steps.check.outputs.exists == 'true'
+        id: pkg
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "frontend/package.json not present yet; skipping dry-run."
+          fi
+
+      - name: Setup Node.js
+        if: steps.check.outputs.exists == 'true' && steps.pkg.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Frontend dependencies
+        if: steps.check.outputs.exists == 'true' && steps.pkg.outputs.ready == 'true'
+        working-directory: frontend
+        run: npm ci
+
+      - name: Sync DLPR-Wiki content and build Frontend
+        if: steps.check.outputs.exists == 'true' && steps.pkg.outputs.ready == 'true'
+        working-directory: frontend
+        env:
+          WIKI_PATH: ${{ github.workspace }}/DLPR-Wiki
+        run: |
+          npm run sync
+          npm run build

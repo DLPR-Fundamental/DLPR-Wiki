@@ -1,0 +1,16 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
+
+# Python cache (from local scripts/validate.py execution)
+__pycache__/
+*.pyc
+
+# Local temporary scratch / untracked raw downloads
+*.tmp
+*.bak
+.env
+.env.*

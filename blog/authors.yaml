@@ -1,0 +1,13 @@
+# Blog author profiles consumed by the Frontend (Docusaurus).
+# Add yourself below before using your key in blog post frontmatter `authors: [...]`.
+#
+# Example:
+# mingyu:
+#   name: Mingyu
+#   title: Robotics Researcher
+#   url: https://github.com/<username>
+
+dlpr-team:
+  name: DLPR-Fundamental Team
+  title: Robotics, Driving & Vision Research Group
+  url: https://github.com/DLPR-Fundamental
