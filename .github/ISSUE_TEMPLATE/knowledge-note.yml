@@ -1,0 +1,44 @@
+name: "지식 제보 · 메모 (Fast Track)"
+description: "실험 트러블슈팅, 논문 링크, 환경 세팅 팁을 1분 만에 가볍게 남겨주세요. 이후 본인이나 AI 에이전트가 wiki/ 문서로 컴파일합니다."
+title: "[Note] "
+labels: ["knowledge-inbox", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Public 저장소 주의**: 사내 내부 IP, 서버 주소, 토큰/키, 미공개 데이터나 코드는 절대 포함하지 마세요.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 주제 영역
+      options:
+        - Simulators (Isaac Sim / ROS 2 등)
+        - Papers (논문 분석 / 링크)
+        - Experiments (실험 / Ablation / 실패 사례)
+        - Foundations (Docker / GPU / 데이터셋 / 공통 인프라)
+        - Blog 아이디어
+    validations:
+      required: true
+
+  - type: textarea
+    id: raw_content
+    attributes:
+      label: 원천 메모 / 에러 로그 / 핵심 내용
+      description: 정리되지 않은 상태여도 괜찮습니다. 에러 메시지 원문, 실행 명령어, arXiv 링크, 핵심 관찰 등을 자유롭게 붙여넣어 주세요.
+      placeholder: |
+        - 환경: Ubuntu 22.04, Isaac Sim X.X
+        - 증상/핵심: ...
+        - 해결/인사이트: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: 검증 상태 및 안전 체크
+      options:
+        - label: "사내/비공개 정보나 인증 키가 포함되지 않음을 확인했습니다."
+          required: true
+        - label: "실제 실행 또는 원문 확인을 마친 내용입니다 (미체크 시 wiki/ 초안은 status: draft로 작성됨)."
+          required: false

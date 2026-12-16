@@ -11,9 +11,9 @@ Any AI coding or research agent operating here MUST follow these rules.
 - When distilling notes from internal workspaces, sanitize and generalize environment details (`<HOST_IP>`, `<REGISTRY>`, etc.) before writing here.
 
 ## 2. LLM-Wiki Compilation Philosophy
-- **Layer 1 (`raw/`)**: Uncompiled public-safe raw notes, paper clippings, and error logs. Never commit binary files (PDFs, videos, bags, checkpoints); store external URLs instead.
-- **Layer 2 (`wiki/`)**: Evergreen, topic-oriented knowledge compiled from `raw/` and verified experience. Focus on **reproducible recipes, verified version matrices, troubleshooting logs, failure/ablation insights, and team-contextualized paper analyses**—not generic textbook summaries.
-- **Layer 3 (`blog/`)**: Point-in-time storytelling for external communication. Avoid duplicating technical steps already in `wiki/`; link to `../wiki/...md` instead.
+- **Layer 1 (`raw/` & GitHub Issues — Fast Track)**: Uncompiled public-safe raw notes, paper clippings, error logs, and `knowledge-inbox` Issues. Never commit binary files (PDFs, videos, bags, checkpoints); store external URLs instead.
+- **Layer 2 (`wiki/` — Compiled Knowledge)**: Evergreen, topic-oriented knowledge compiled from `raw/` / Issues and verified experience. Focus on **reproducible recipes, verified version matrices, troubleshooting logs, failure/ablation insights, and team-contextualized paper analyses**—not generic textbook summaries. Note: the Frontend automatically renders each page's `status` and `last_verified` badge beneath the title.
+- **Layer 3 (`blog/` — External Communication)**: Point-in-time storytelling for external communication. Avoid duplicating technical steps already in `wiki/`; link to `../wiki/...md` (or `../../wiki/...md` from nested post folders) instead.
 - **No Framework Pollution**: Never add `package.json`, Node/React code, or `_category_.json` to this repository. Keep it 100% pure Markdown + lightweight Python stdlib validation.
 
 ## 3. Verification & Anti-Hallucination Rules

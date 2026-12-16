@@ -66,13 +66,23 @@
 
 ---
 
-## 4. PR 제출 절차
+## 4. 2-Track 기여 절차
 
-1. [templates/README.md](./templates/README.md)에서 목적에 맞는 템플릿을 복사해 시작합니다.
-2. 브랜치에서 작업 후 로컬 검증을 실행합니다.
-   ```bash
-   git checkout -b docs/isaac-sim-install
-   python3 scripts/validate.py
-   ```
-3. 검증을 통과하면 PR을 생성하고, PR 체크리스트에서 **직접 실행/원문 검증 여부**를 표시합니다.
-   - 아직 직접 실행/확인을 못 한 초안은 `status: draft`로 유지하세요.
+상황에 맞춰 두 가지 경로 중 편한 쪽으로 기여할 수 있습니다.
+
+### Fast Track — 1분 메모 제보 (로컬 클론 불필요)
+실험 중 에러를 해결했거나 공유할 논문 링크가 생겼을 때, 완벽히 정리할 시간이 없다면 먼저 원천 메모만 남깁니다.
+1. GitHub의 **[지식 제보 Issue 템플릿](https://github.com/DLPR-Fundamental/DLPR-Wiki/issues/new/choose)**에 메모를 등록하거나, 웹 UI에서 `raw/` 아래에 메모 파일을 추가합니다.
+2. 추후 본인이나 담당자가 AI 에이전트(`AGENTS.md` 규칙 기반)에게 *"이 Issue/`raw/` 메모를 `templates/` 양식에 맞춰 `wiki/` PR로 컴파일해줘"*라고 요청해 정식 문서화합니다.
+
+### Direct Track — 웹사이트 바로 수정 / 정식 PR
+- **빠른 수정**: 웹사이트(`https://dlpr-fundamental.github.io/wiki`) 각 문서 하단의 **"이 페이지 수정하기"** 버튼을 누르면 바로 GitHub 웹 편집 → PR 생성으로 이어집니다. (PR을 올리면 CI가 `validate.py`와 Docusaurus 실제 빌드까지 자동 검증합니다.)
+- **새 문서 작성 (로컬)**:
+  1. [templates/README.md](./templates/README.md)에서 목적에 맞는 템플릿을 복사해 시작합니다.
+  2. 브랜치에서 작업 후 로컬 검증을 실행합니다.
+     ```bash
+     git checkout -b docs/isaac-sim-install
+     python3 scripts/validate.py
+     ```
+  3. 검증을 통과하면 PR을 생성하고, PR 체크리스트에서 **직접 실행/원문 검증 여부**를 표시합니다.
+     - 아직 직접 실행/확인을 못 한 초안은 `status: draft`로 유지하세요. (웹사이트 문서 상단에 `Draft` / `Verified` 상태와 `last_verified` 날짜가 자동으로 표시됩니다.)

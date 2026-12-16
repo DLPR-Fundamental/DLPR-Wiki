@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "DLPR-Wiki 웹사이트 바로가기 (/wiki)"
+    url: https://dlpr-fundamental.github.io/wiki
+    about: "이미 정리된 문서를 검색하거나 하단 'Edit this page' 버튼으로 바로 수정 PR을 올릴 수 있습니다."
+  - name: "기여 가이드 (CONTRIBUTING.md)"
+    url: https://github.com/DLPR-Fundamental/DLPR-Wiki/blob/main/CONTRIBUTING.md
+    about: "Fast Track / Direct Track 기여 흐름과 문서 작성 규격을 확인하세요."
