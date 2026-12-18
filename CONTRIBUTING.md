@@ -61,8 +61,10 @@
    - **`wiki/`나 `blog/` 안에서 `raw/` 또는 `templates/` 파일을 링크하지 마세요** (웹사이트에는 `raw/`와 `templates/`가 배포되지 않아 빌드가 깨집니다).
 4. **Docusaurus 전용 메타 파일(`_category_.json`) 금지**
    - 사이드바 순서는 각 폴더의 `index.md` Frontmatter `sidebar_position`으로만 지정합니다.
-5. **대용량/바이너리 파일 커밋 금지**
-   - 이미지(`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, 최대 2MB) 외 PDF·동영상·데이터셋·체크포인트 파일은 커밋하지 말고 외부 링크(arXiv, Release, Drive 등)로 남깁니다.
+5. **대용량/바이너리 파일 커밋 금지 (팀 발표 슬라이드 PDF 예외)**
+   - **팀 발표 슬라이드 PDF (`<= 10MB`)**: `wiki/papers/<domain>/slides/` 아래에 영문 소문자 슬러그 파일명(예: `20250907_rdt-1b.pdf`)으로 커밋할 수 있습니다.
+   - **원본 논문 PDF & `.pptx` 원본**: 용량 절감을 위해 Git에 커밋하지 않습니다. 원본 논문은 arXiv/공식 URL로 링크하고, `.pptx`·원본 PDF 작업물은 로컬 `raw/papers/presentation/`(`.gitignore` 제외)에 보관합니다.
+   - 그 외 이미지(`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, 최대 2MB)를 제외한 동영상·데이터셋·체크포인트 파일은 커밋하지 말고 외부 링크로 남깁니다.
 
 ---
 

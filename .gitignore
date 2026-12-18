@@ -14,3 +14,7 @@ __pycache__/
 *.bak
 .env
 .env.*
+
+# Raw arXiv paper PDFs and editable .pptx sources stay local;
+# compiled Markdown and team slide PDFs (<= 10 MB) go under wiki/papers/<domain>/slides/
+/raw/papers/presentation/

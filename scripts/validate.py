@@ -15,14 +15,19 @@ Validates:
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_FILE_BYTES = 2 * 1024 * 1024  # 2 MB
+MAX_SLIDE_PDF_BYTES = 10 * 1024 * 1024  # 10 MB for team presentation PDFs under wiki/papers/**/slides/
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 BANNED_BINARY_EXTENSIONS = {
     ".pdf",
+    ".pptx",
+    ".ppt",
+    ".key",
     ".mp4",
     ".mov",
     ".avi",
@@ -173,30 +178,86 @@ def check_framework_purity(errors: list[str]) -> None:
         )
 
 
+def is_allowed_slide_pdf(path: Path) -> bool:
+    if path.suffix.lower() != ".pdf" or path.parent.name != "slides":
+        return False
+    papers_root = (ROOT / "wiki" / "papers").resolve()
+    return papers_root in path.resolve().parents
+
+
+def load_gitignored_paths(paths: list[Path]) -> set[Path]:
+    if not paths or not (ROOT / ".git").exists():
+        return set()
+    rel_map: dict[str, Path] = {}
+    for p in paths:
+        try:
+            rel_map[p.relative_to(ROOT).as_posix()] = p
+        except ValueError:
+            continue
+    if not rel_map:
+        return set()
+    payload = "\0".join(rel_map.keys()) + "\0"
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "check-ignore", "-z", "--stdin"],
+            input=payload.encode("utf-8"),
+            capture_output=True,
+            check=False,
+        )
+    except OSError:
+        return set()
+    if proc.returncode not in (0, 1):
+        return set()
+    ignored: set[Path] = set()
+    for entry in proc.stdout.decode("utf-8", errors="replace").split("\0"):
+        if entry and entry in rel_map:
+            ignored.add(rel_map[entry])
+    return ignored
+
+
 def check_files_and_secrets(errors: list[str]) -> int:
     checked = 0
     content_dirs = [ROOT / name for name in ("raw", "wiki", "blog", "templates")]
-    for base in content_dirs:
-        if not base.exists():
-            continue
-        for path in sorted(base.rglob("*")):
-            if not path.is_file():
-                continue
-            checked += 1
-            rel = path.relative_to(ROOT).as_posix()
-            size = path.stat().st_size
-            if size > MAX_FILE_BYTES:
-                errors.append(
-                    f"{rel}: file size {size / (1024 * 1024):.2f} MB exceeds 2.00 MB limit"
-                )
-            ext = path.suffix.lower()
-            if ext in BANNED_BINARY_EXTENSIONS:
-                errors.append(
-                    f"{rel}: binary extension '{ext}' is not allowed in Git; store an external URL instead"
-                )
+    content_files = [
+        path
+        for base in content_dirs
+        if base.exists()
+        for path in sorted(base.rglob("*"))
+        if path.is_file()
+    ]
+    all_files = [
+        path
+        for path in sorted(ROOT.rglob("*"))
+        if path.is_file() and ".git" not in path.parts
+    ]
+    ignored_files = load_gitignored_paths(all_files)
 
-    for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or ".git" in path.parts:
+    for path in content_files:
+        if path in ignored_files:
+            continue
+        checked += 1
+        rel = path.relative_to(ROOT).as_posix()
+        size = path.stat().st_size
+        ext = path.suffix.lower()
+
+        if is_allowed_slide_pdf(path):
+            if size > MAX_SLIDE_PDF_BYTES:
+                errors.append(
+                    f"{rel}: slide PDF size {size / (1024 * 1024):.2f} MB exceeds 10.00 MB limit"
+                )
+            continue
+
+        if size > MAX_FILE_BYTES:
+            errors.append(
+                f"{rel}: file size {size / (1024 * 1024):.2f} MB exceeds 2.00 MB limit"
+            )
+        if ext in BANNED_BINARY_EXTENSIONS:
+            errors.append(
+                f"{rel}: binary extension '{ext}' is not allowed in Git; store an external URL instead"
+            )
+
+    for path in all_files:
+        if path in ignored_files:
             continue
         if path == Path(__file__).resolve():
             continue
