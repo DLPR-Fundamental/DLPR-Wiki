@@ -13,6 +13,13 @@ Any AI coding or research agent operating here MUST follow these rules.
 ## 2. LLM-Wiki Compilation Philosophy
 - **Layer 1 (`raw/` & GitHub Issues — Fast Track)**: Uncompiled public-safe raw notes, paper clippings, error logs, and `knowledge-inbox` Issues. Never commit raw paper PDFs, `.pptx` decks, videos, bags, or checkpoints; keep local presentation source archives under `raw/papers/presentation/` (git-ignored) and link official arXiv/code URLs in Markdown.
 - **Layer 2 (`wiki/` — Compiled Knowledge)**: Evergreen, topic-oriented knowledge compiled from `raw/` / Issues and verified experience. Focus on **reproducible recipes, verified version matrices, troubleshooting logs, failure/ablation insights, and team-contextualized paper analyses**—not generic textbook summaries. Team presentation slide PDFs (`<= 10 MB`, lowercase ASCII slug filenames) may be stored under `wiki/papers/<domain>/slides/`. Note: the Frontend automatically renders each page's `status` and `last_verified` badge beneath the title.
+  - **Paper & Seminar Slide Compilation Standard**: When compiling papers or seminar decks from `raw/papers/presentation/` or `wiki/papers/**/slides/`:
+    1. Inspect slide visuals, diagrams, equations, and tables directly — never settle for a high-level text-only skim.
+    2. Document exact **Tensor Shapes & Fusion/Alignment Mechanics** (channel matching, sequence concatenation, pooling/upsampling, padding masks, projection MLPs) in a structured table (`templates/paper-review.md`).
+    3. Preserve **exact quantitative benchmark & ablation numbers** in Markdown tables rather than qualitative-only summaries.
+    4. Capture **"Why this design?"** implementation rationale (conditioning injection point, relative vs absolute targets, normalization/masking tricks, intermediate layer selection).
+    5. Extract 1–3 high-value diagrams/plots from the slide PDF into co-located `./img/<slug>_*.png` (`<= 2 MB` each) and embed them in the Markdown document.
+    6. Cross-check against the primary paper when slides omit an implementation detail, and never fabricate unverified numbers or shapes.
 - **Layer 3 (`blog/` — External Communication)**: Point-in-time storytelling for external communication. Avoid duplicating technical steps already in `wiki/`; link to `../wiki/...md` (or `../../wiki/...md` from nested post folders) instead.
 - **No Framework Pollution**: Never add `package.json`, Node/React code, or `_category_.json` to this repository. Keep it 100% pure Markdown + lightweight Python stdlib validation.
 
